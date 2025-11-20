@@ -122,48 +122,58 @@ public class DatabaseManager {
     private void insertInitialRolesAndPermissions() throws SQLException {
         try (Statement stmt = connection.createStatement()) {
 
-            // Insertar roles (3 roles mínimo)
+            // Insertar roles (3 roles mínimo) - usando MERGE INTO para H2
             stmt.execute(
-                    "MERGE INTO roles (role_name, description) VALUES ('ADMIN', 'Administrador con acceso total')");
-            stmt.execute("MERGE INTO roles (role_name, description) VALUES ('MANAGER', 'Gestor de productos')");
+                    "MERGE INTO roles (role_name, description) KEY(role_name) VALUES ('ADMIN', 'Administrador con acceso total')");
             stmt.execute(
-                    "MERGE INTO roles (role_name, description) VALUES ('USER', 'Usuario básico con acceso limitado')");
+                    "MERGE INTO roles (role_name, description) KEY(role_name) VALUES ('MANAGER', 'Gestor de productos')");
+            stmt.execute(
+                    "MERGE INTO roles (role_name, description) KEY(role_name) VALUES ('USER', 'Usuario básico con acceso limitado')");
 
             // Insertar permisos (6 permisos mínimo)
             stmt.execute(
-                    "MERGE INTO permissions (permission_name, description) VALUES ('product:create', 'Crear productos')");
+                    "MERGE INTO permissions (permission_name, description) KEY(permission_name) VALUES ('product:create', 'Crear productos')");
             stmt.execute(
-                    "MERGE INTO permissions (permission_name, description) VALUES ('product:read', 'Leer productos')");
+                    "MERGE INTO permissions (permission_name, description) KEY(permission_name) VALUES ('product:read', 'Leer productos')");
             stmt.execute(
-                    "MERGE INTO permissions (permission_name, description) VALUES ('product:update', 'Actualizar productos')");
+                    "MERGE INTO permissions (permission_name, description) KEY(permission_name) VALUES ('product:update', 'Actualizar productos')");
             stmt.execute(
-                    "MERGE INTO permissions (permission_name, description) VALUES ('product:delete', 'Eliminar productos')");
+                    "MERGE INTO permissions (permission_name, description) KEY(permission_name) VALUES ('product:delete', 'Eliminar productos')");
             stmt.execute(
-                    "MERGE INTO permissions (permission_name, description) VALUES ('user:manage', 'Gestionar usuarios')");
+                    "MERGE INTO permissions (permission_name, description) KEY(permission_name) VALUES ('user:manage', 'Gestionar usuarios')");
             stmt.execute(
-                    "MERGE INTO permissions (permission_name, description) VALUES ('report:view', 'Ver reportes')");
+                    "MERGE INTO permissions (permission_name, description) KEY(permission_name) VALUES ('report:view', 'Ver reportes')");
 
             // Asignar permisos a roles
             // ADMIN - todos los permisos
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('ADMIN', 'product:create')");
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('ADMIN', 'product:read')");
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('ADMIN', 'product:update')");
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('ADMIN', 'product:delete')");
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('ADMIN', 'user:manage')");
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('ADMIN', 'report:view')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('ADMIN', 'product:create')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('ADMIN', 'product:read')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('ADMIN', 'product:update')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('ADMIN', 'product:delete')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('ADMIN', 'user:manage')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('ADMIN', 'report:view')");
 
             // MANAGER - gestión de productos y reportes
             stmt.execute(
-                    "MERGE INTO role_permissions (role_name, permission_name) VALUES ('MANAGER', 'product:create')");
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('MANAGER', 'product:read')");
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('MANAGER', 'product:create')");
             stmt.execute(
-                    "MERGE INTO role_permissions (role_name, permission_name) VALUES ('MANAGER', 'product:update')");
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('MANAGER', 'product:read')");
             stmt.execute(
-                    "MERGE INTO role_permissions (role_name, permission_name) VALUES ('MANAGER', 'product:delete')");
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('MANAGER', 'report:view')");
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('MANAGER', 'product:update')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('MANAGER', 'product:delete')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('MANAGER', 'report:view')");
 
             // USER - solo lectura
-            stmt.execute("MERGE INTO role_permissions (role_name, permission_name) VALUES ('USER', 'product:read')");
+            stmt.execute(
+                    "MERGE INTO role_permissions (role_name, permission_name) KEY(role_name, permission_name) VALUES ('USER', 'product:read')");
         }
     }
 

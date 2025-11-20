@@ -32,7 +32,7 @@ public class ShiroConfiguration {
         // Configurar como SecurityManager global
         SecurityUtils.setSecurityManager(securityManager);
 
-        System.out.println("✓ Apache Shiro inicializado correctamente");
+        System.out.println("Apache Shiro inicializado correctamente");
         System.out.println("  - Realm: CustomJdbcRealm (con BCrypt)");
         System.out.println("  - Base de datos: H2 (embebida)");
     }

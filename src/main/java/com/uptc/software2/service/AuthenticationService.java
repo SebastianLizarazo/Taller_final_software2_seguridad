@@ -28,15 +28,15 @@ public class AuthenticationService {
         token.setRememberMe(false);
 
         try {
-            System.out.println("\n🔐 Intentando autenticar usuario: " + username);
+            System.out.println("\nIntentando autenticar usuario: " + username);
             currentUser.login(token);
 
-            System.out.println("✓ LOGIN EXITOSO");
+            System.out.println("LOGIN EXITOSO");
             System.out.println("  Usuario: " + username);
 
             // Obtener información de la sesión
             Session session = currentUser.getSession();
-            System.out.println("\n📋 INFORMACIÓN DE SESIÓN:");
+            System.out.println("\nINFORMACIÓN DE SESIÓN:");
             System.out.println("  ID de sesión: " + session.getId());
             System.out.println("  Fecha de creación: " + new Date(session.getStartTimestamp().getTime()));
             System.out.println("  Último acceso: " + new Date(session.getLastAccessTime().getTime()));
@@ -49,19 +49,19 @@ public class AuthenticationService {
             return true;
 
         } catch (UnknownAccountException e) {
-            System.out.println("✗ LOGIN FALLIDO: Usuario no encontrado");
+            System.out.println("LOGIN FALLIDO: Usuario no encontrado");
             return false;
 
         } catch (IncorrectCredentialsException e) {
-            System.out.println("✗ LOGIN FALLIDO: Contraseña incorrecta");
+            System.out.println("LOGIN FALLIDO: Contraseña incorrecta");
             return false;
 
         } catch (LockedAccountException e) {
-            System.out.println("✗ LOGIN FALLIDO: Cuenta bloqueada");
+            System.out.println("LOGIN FALLIDO: Cuenta bloqueada");
             return false;
 
         } catch (AuthenticationException e) {
-            System.out.println("✗ LOGIN FALLIDO: " + e.getMessage());
+            System.out.println("LOGIN FALLIDO: " + e.getMessage());
             return false;
         }
     }
@@ -74,11 +74,11 @@ public class AuthenticationService {
 
         if (currentUser.isAuthenticated()) {
             String username = (String) currentUser.getPrincipal();
-            System.out.println("\n👋 Cerrando sesión de: " + username);
+            System.out.println("\nCerrando sesión de: " + username);
             currentUser.logout();
-            System.out.println("✓ Sesión cerrada correctamente");
+            System.out.println("Sesión cerrada correctamente");
         } else {
-            System.out.println("⚠️  No hay sesión activa para cerrar");
+            System.out.println("No hay sesión activa para cerrar");
         }
     }
 
@@ -107,14 +107,14 @@ public class AuthenticationService {
         Subject currentUser = SecurityUtils.getSubject();
 
         if (!currentUser.isAuthenticated()) {
-            System.out.println("⚠️  No hay sesión activa");
+            System.out.println("No hay sesión activa");
             return;
         }
 
         Session session = currentUser.getSession();
         String username = (String) currentUser.getPrincipal();
 
-        System.out.println("\n📋 INFORMACIÓN DE SESIÓN ACTUAL:");
+        System.out.println("\nINFORMACIÓN DE SESIÓN ACTUAL:");
         System.out.println("  Usuario: " + username);
         System.out.println("  ID de sesión: " + session.getId());
         System.out.println("  Fecha de creación: " + new Date(session.getStartTimestamp().getTime()));
@@ -138,11 +138,11 @@ public class AuthenticationService {
         Subject currentUser = SecurityUtils.getSubject();
 
         if (!currentUser.isAuthenticated()) {
-            System.out.println("✗ ACCESO DENEGADO: Debe iniciar sesión");
+            System.out.println("ACCESO DENEGADO: Debe iniciar sesión");
             return false;
         }
 
-        System.out.println("✓ ACCESO PERMITIDO: Sesión válida");
+        System.out.println("ACCESO PERMITIDO: Sesión válida");
         return true;
     }
 }

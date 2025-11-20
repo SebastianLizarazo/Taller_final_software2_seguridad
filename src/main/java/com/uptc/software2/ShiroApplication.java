@@ -127,7 +127,7 @@ public class ShiroApplication {
                 System.out.println("\n¡Hasta pronto!");
                 System.exit(0);
             }
-            default -> System.out.println("⚠️  Opción no válida");
+            default -> System.out.println("Opción no válida");
         }
     }
 
@@ -145,7 +145,7 @@ public class ShiroApplication {
                 System.out.println("\n¡Hasta pronto!");
                 System.exit(0);
             }
-            default -> System.out.println("⚠️  Opción no válida");
+            default -> System.out.println("Opción no válida");
         }
     }
 
@@ -238,7 +238,7 @@ public class ShiroApplication {
             case "5" -> deleteProduct();
             case "0" -> {
             }
-            default -> System.out.println("⚠️  Opción no válida");
+            default -> System.out.println("Opción no válida");
         }
     }
 
@@ -299,7 +299,7 @@ public class ShiroApplication {
                 System.out.println("Producto no encontrado");
             }
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
 
@@ -349,7 +349,7 @@ public class ShiroApplication {
 
             productService.delete(id);
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
 
@@ -357,7 +357,7 @@ public class ShiroApplication {
         try {
             productService.generateReport();
         } catch (Exception e) {
-            System.out.println("✗ Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
 

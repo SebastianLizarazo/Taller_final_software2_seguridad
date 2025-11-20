@@ -64,9 +64,9 @@ public class AuthorizationService {
         Subject currentUser = SecurityUtils.getSubject();
         try {
             currentUser.checkRole(role);
-            System.out.println("✓ Autorización verificada: Rol '" + role + "'");
+            System.out.println("Autorización verificada: Rol '" + role + "'");
         } catch (AuthorizationException e) {
-            System.out.println("✗ ACCESO DENEGADO: Se requiere rol '" + role + "'");
+            System.out.println("ACCESO DENEGADO: Se requiere rol '" + role + "'");
             throw e;
         }
     }
@@ -78,9 +78,9 @@ public class AuthorizationService {
         Subject currentUser = SecurityUtils.getSubject();
         try {
             currentUser.checkPermission(permission);
-            System.out.println("✓ Autorización verificada: Permiso '" + permission + "'");
+            System.out.println("Autorización verificada: Permiso '" + permission + "'");
         } catch (AuthorizationException e) {
-            System.out.println("✗ ACCESO DENEGADO: Se requiere permiso '" + permission + "'");
+            System.out.println("ACCESO DENEGADO: Se requiere permiso '" + permission + "'");
             throw e;
         }
     }
@@ -92,13 +92,13 @@ public class AuthorizationService {
         Subject currentUser = SecurityUtils.getSubject();
 
         if (!currentUser.isAuthenticated()) {
-            System.out.println("⚠️  No hay usuario autenticado");
+            System.out.println("No hay usuario autenticado");
             return;
         }
 
         String username = (String) currentUser.getPrincipal();
 
-        System.out.println("\n🔐 AUTORIDADES DEL USUARIO: " + username);
+        System.out.println("\nAUTORIDADES DEL USUARIO: " + username);
 
         // Verificar roles
         System.out.println("\n--- ROLES ---");
@@ -131,7 +131,7 @@ public class AuthorizationService {
         Subject currentUser = SecurityUtils.getSubject();
 
         if (!currentUser.isAuthenticated()) {
-            System.out.println("⚠️  Debe iniciar sesión primero");
+            System.out.println("Debe iniciar sesión primero");
             return;
         }
 
@@ -143,33 +143,33 @@ public class AuthorizationService {
         // Prueba 1: Verificar rol ADMIN
         System.out.println("\n--- Prueba 1: Verificar rol ADMIN ---");
         if (hasRole("ADMIN")) {
-            System.out.println("✓ Usuario tiene rol ADMIN");
+            System.out.println("Usuario tiene rol ADMIN");
         } else {
-            System.out.println("✗ Usuario NO tiene rol ADMIN");
+            System.out.println("Usuario NO tiene rol ADMIN");
         }
 
         // Prueba 2: Verificar permiso product:create
         System.out.println("\n--- Prueba 2: Verificar permiso product:create ---");
         if (hasPermission("product:create")) {
-            System.out.println("✓ Usuario puede crear productos");
+            System.out.println("Usuario puede crear productos");
         } else {
-            System.out.println("✗ Usuario NO puede crear productos");
+            System.out.println("Usuario NO puede crear productos");
         }
 
         // Prueba 3: Verificar permiso product:delete
         System.out.println("\n--- Prueba 3: Verificar permiso product:delete ---");
         if (hasPermission("product:delete")) {
-            System.out.println("✓ Usuario puede eliminar productos");
+            System.out.println("Usuario puede eliminar productos");
         } else {
-            System.out.println("✗ Usuario NO puede eliminar productos");
+            System.out.println("Usuario NO puede eliminar productos");
         }
 
         // Prueba 4: Verificar permiso user:manage
         System.out.println("\n--- Prueba 4: Verificar permiso user:manage ---");
         if (hasPermission("user:manage")) {
-            System.out.println("✓ Usuario puede gestionar usuarios");
+            System.out.println("Usuario puede gestionar usuarios");
         } else {
-            System.out.println("✗ Usuario NO puede gestionar usuarios");
+            System.out.println("Usuario NO puede gestionar usuarios");
         }
 
         System.out.println("=======================================================\n");
@@ -181,9 +181,9 @@ public class AuthorizationService {
     public void attemptProtectedOperation(String permission, String operationName) {
         try {
             requirePermission(permission);
-            System.out.println("✓ Operación '" + operationName + "' ejecutada con éxito");
+            System.out.println("Operación '" + operationName + "' ejecutada con éxito");
         } catch (AuthorizationException e) {
-            System.out.println("✗ Operación '" + operationName + "' denegada - Permiso requerido: " + permission);
+            System.out.println("Operación '" + operationName + "' denegada - Permiso requerido: " + permission);
         }
     }
 }

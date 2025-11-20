@@ -26,7 +26,7 @@ public class SecuredProductService {
             authService.requirePermission("product:create");
             return productService.create(product);
         } catch (AuthorizationException e) {
-            System.out.println("⚠️  No tiene permiso para crear productos");
+            System.out.println("No tiene permiso para crear productos");
             throw e;
         }
     }
@@ -39,7 +39,7 @@ public class SecuredProductService {
             authService.requirePermission("product:read");
             return productService.findById(id).orElse(null);
         } catch (AuthorizationException e) {
-            System.out.println("⚠️  No tiene permiso para leer productos");
+            System.out.println("No tiene permiso para leer productos");
             throw e;
         }
     }
@@ -52,7 +52,7 @@ public class SecuredProductService {
             authService.requirePermission("product:read");
             return productService.findAll();
         } catch (AuthorizationException e) {
-            System.out.println("⚠️  No tiene permiso para listar productos");
+            System.out.println("No tiene permiso para listar productos");
             throw e;
         }
     }
@@ -65,7 +65,7 @@ public class SecuredProductService {
             authService.requirePermission("product:update");
             return productService.update(product);
         } catch (AuthorizationException e) {
-            System.out.println("⚠️  No tiene permiso para actualizar productos");
+            System.out.println("No tiene permiso para actualizar productos");
             throw e;
         }
     }
@@ -78,7 +78,7 @@ public class SecuredProductService {
             authService.requirePermission("product:delete");
             return productService.delete(id);
         } catch (AuthorizationException e) {
-            System.out.println("⚠️  No tiene permiso para eliminar productos");
+            System.out.println("No tiene permiso para eliminar productos");
             throw e;
         }
     }
@@ -107,7 +107,7 @@ public class SecuredProductService {
             System.out.println("===========================================\n");
 
         } catch (AuthorizationException e) {
-            System.out.println("⚠️  No tiene permiso para ver reportes");
+            System.out.println("No tiene permiso para ver reportes");
             throw e;
         }
     }
@@ -118,9 +118,9 @@ public class SecuredProductService {
     public void manageUsers() {
         try {
             authService.requirePermission("user:manage");
-            System.out.println("✓ Acceso concedido a gestión de usuarios");
+            System.out.println("Acceso concedido a gestión de usuarios");
         } catch (AuthorizationException e) {
-            System.out.println("⚠️  No tiene permiso para gestionar usuarios");
+            System.out.println("No tiene permiso para gestionar usuarios");
             throw e;
         }
     }

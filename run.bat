@@ -44,6 +44,6 @@ echo ========================================
 echo.
 
 REM Ejecutar la aplicación
-call mvn exec:java -Dexec.mainClass="com.uptc.software2.ShiroApplication"
+call mvn exec:java -Dexec.mainClass=com.uptc.software2.ShiroApplication
 
 pause

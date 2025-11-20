@@ -43,7 +43,7 @@ public class ProductService {
                 }
             }
 
-            System.out.println("✓ Producto creado: " + product.getName());
+            System.out.println("Producto creado: " + product.getName());
             return product;
 
         } catch (SQLException e) {
@@ -115,7 +115,7 @@ public class ProductService {
             int affectedRows = pstmt.executeUpdate();
 
             if (affectedRows > 0) {
-                System.out.println("✓ Producto actualizado: ID " + product.getId());
+                System.out.println("Producto actualizado: ID " + product.getId());
                 return true;
             }
 
@@ -140,7 +140,7 @@ public class ProductService {
             int affectedRows = pstmt.executeUpdate();
 
             if (affectedRows > 0) {
-                System.out.println("✓ Producto eliminado: ID " + id);
+                System.out.println("Producto eliminado: ID " + id);
                 return true;
             }
 

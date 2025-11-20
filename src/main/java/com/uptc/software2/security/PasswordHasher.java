@@ -50,7 +50,7 @@ public class PasswordHasher {
         System.out.println("\n--- BCrypt DÉBIL (4 rondas) ---");
         System.out.println("Hash: " + weakHash);
         System.out.println("Tiempo: " + (endWeak - startWeak) + " ms");
-        System.out.println("⚠️  INSEGURO: Vulnerable a ataques de fuerza bruta");
+        System.out.println("INSEGURO: Vulnerable a ataques de fuerza bruta");
 
         // Hash fuerte
         long startStrong = System.currentTimeMillis();
